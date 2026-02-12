@@ -1,0 +1,238 @@
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffdeeb; /* Soft Pink */
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        #gif-container img {
+            max-width: 250px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2.5rem;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            position: absolute; /* Allows the button to move around */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="gif-container">
+            <img id="mainGif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp6Nnd6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/c76IJLufpN762clOW7/giphy.gif" alt="Cute Bear">
+        </div>
+        <h1 id="question">Will you be my Valentine?</h1>
+        
+        <div class="buttons" id="buttonLayout">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainGif = document.getElementById('mainGif');
+        const question = document.getElementById('question');
+
+        // The "Runaway" logic
+        noBtn.addEventListener('mouseover', () => {
+            // Calculate random position
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+            
+            // Optional: Make the Yes button grow slightly each time they try to hit No
+            const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize * 1.1) + 'px';
+            yesBtn.style.padding = (currentSize * 0.8) + 'px ' + (currentSize * 1.5) + 'px';
+        });
+
+        // What happens when they click Yes
+        yesBtn.addEventListener('click', () => {
+            question.innerHTML = "Yay! Knew you would say yes! ❤️";
+            mainGif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp6Nnd6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/MDJ9IbxxvDUQM/giphy.gif"; // Success gif
+            noBtn.style.display = 'none'; // Hide the No button
+        });
+    </script>
+
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffdeeb; 
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        #gif-container img {
+            max-width: 250px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 2.5rem;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center; /* Ensures buttons stay aligned as they grow */
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="gif-container">
+            <img id="mainGif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp6Nnd6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/c76IJLufpN762clOW7/giphy.gif" alt="Cute Bear">
+        </div>
+        <h1 id="question">Will you be my Valentine?</h1>
+        
+        <div class="buttons" id="buttonLayout">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainGif = document.getElementById('mainGif');
+        const question = document.getElementById('question');
+
+        // Array of statements for the No button
+        const phrases = [
+            "No", 
+            "Are you sure?", 
+            "Really sure?", 
+            "Think again!", 
+            "Last chance!", 
+            "Surely not?", 
+            "You might regret this!", 
+            "Give it another thought!", 
+            "Are you absolutely sure?", 
+            "This could be a mistake!", 
+            "Have a heart!",
+            "Don't be so cold!",
+            "Change of heart?",
+            "Is that your final answer?",
+            "You're breaking my heart ;("
+        ];
+
+        let phraseIndex = 0;
+
+        // Logic for clicking the "No" button
+        noBtn.addEventListener('click', () => {
+            // 1. Change the text of the No button
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+            noBtn.innerText = phrases[phraseIndex];
+
+            // 2. Increase the size of the Yes button
+            const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            const newSize = currentSize * 1.5; // Multiply size by 1.5 each click
+            
+            yesBtn.style.fontSize = newSize + 'px';
+            yesBtn.style.padding = (newSize * 0.6) + 'px ' + (newSize * 1.2) + 'px';
+        });
+
+        // Logic for clicking the "Yes" button
+        yesBtn.addEventListener('click', () => {
+            question.innerHTML = "Yay! Knew you will say yes! ❤️";
+            mainGif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp6Nnd6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/MDJ9IbxxvDUQM/giphy.gif";
+            noBtn.style.display = 'none'; // Hide the No button
+            yesBtn.style.fontSize = '1.5rem'; // Reset Yes button size for the success screen
+            yesBtn.style.padding = '15px 30px';
+        });
+    </script>
+
+</body>
+</html>
